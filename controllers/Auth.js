@@ -52,7 +52,6 @@ exports.sendOTP = async(req,res) => {
 }
 
 
-
 exports.signup = async(req,res) => {
     try{
         const {
@@ -132,7 +131,6 @@ exports.signup = async(req,res) => {
 }
 
 
-
 exports.login = async (req,res) => {
     try{
         const {email,password} = req.body;
@@ -187,7 +185,6 @@ exports.login = async (req,res) => {
         })
     };
 }
-
 
 
 exports.changePassword = async(req,res) => {
