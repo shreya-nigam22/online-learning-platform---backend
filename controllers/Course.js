@@ -1,6 +1,6 @@
 const User = require("../models/User");
 const Course = require("../models/Course");
-const Tag = require("../models/Tag");
+const Category = require("../models/Category");
 const {uploadImageToCloudinary} = require("../utils/imageUpload");
 require("dotenv").config();
 
@@ -30,8 +30,8 @@ exports.createCourse = async(req,res) => {
                 message : "there is no instructor to the given id"
             })
         }
-        const tagDetails = req.body.tag
-        if(!tagDetails){
+        const categoryDetails = req.body.tag
+        if(!categoryDetails){
             return res.status(302).json({
                 success : false,
                 message : "bro there is no tag yo the given id"
@@ -56,8 +56,8 @@ exports.createCourse = async(req,res) => {
             },
             {new:true}
         )
-        await Tag.findByIdAndUpdate(
-            {_id:tagDetails._id},
+        await Category.findByIdAndUpdate(
+            {_id:categoryDetails._id},
             {
                 $push:{
                     course : newCourse._id

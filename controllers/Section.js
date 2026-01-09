@@ -1,6 +1,5 @@
 const Course = require("../models/Course");
 const Section = require("../models/Section");
-const Section = require("../models/Section");
 
 exports.createSection = async (req,res) => {
     try{
@@ -72,11 +71,10 @@ exports.deleteSection = async(req,res) => {
                 message : "didn't got the sectionID",
             })
         }
-        const deleted = await Section.findByIdAndDelete({sectionID})
+        await Section.findByIdAndDelete(sectionID);
         return res.status(200).json({
             success : true,
-            message : "deleted successfully!",
-            data : deleted
+            message : "deleted successfully!"
         })
     }
     catch(error){
